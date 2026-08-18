@@ -1,5 +1,6 @@
 export type IncidentSeverity = "critical" | "high" | "medium" | "low";
 export type IncidentStatus = "active" | "investigating" | "resolved" | "closed";
+export type VerificationStatus = "unverified" | "corroborated" | "verified" | "rejected";
 export type ResourceStatus = "available" | "requested" | "in_transit" | "distributed" | "received" | "depleted";
 
 export interface Location {
@@ -18,6 +19,14 @@ export interface Incident {
   description: string;
   severity: IncidentSeverity;
   status: IncidentStatus;
+  verification_status?: VerificationStatus;
+  verification_confidence?: number;
+  verified_at?: string;
+  verified_by?: string;
+  verification_reason?: string;
+  source_type?: string;
+  source_url?: string;
+  reporter_reference?: string;
   location_id?: string;
   reporter_id?: string;
   created_at: string;
@@ -30,6 +39,14 @@ export interface Report {
   operation_id: string;
   content: string;
   severity: IncidentSeverity;
+  verification_status?: string;
+  verification_confidence?: number;
+  verified_at?: string;
+  verified_by?: string;
+  verification_reason?: string;
+  source_type?: string;
+  source_url?: string;
+  reporter_reference?: string;
   incident_id?: string;
   location_id?: string;
   reporter_id?: string;
@@ -119,6 +136,7 @@ export interface DashboardSummary {
       id: string;
       type: string;
       severity: string;
+      verification_status?: VerificationStatus;
       description: string;
       lat: number | null;
       lng: number | null;

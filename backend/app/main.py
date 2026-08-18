@@ -27,8 +27,11 @@ logger = logging.getLogger("resqnet")
 async def lifespan(app: FastAPI):
     """Startup: initialize DB tables and vector index."""
     logger.info(f"🚀 ResQNet starting — provider: {settings.ai_provider}")
-    await create_db_and_tables()
-    await init_vector_index()
+    if settings.database_initialize_on_startup:
+        await create_db_and_tables()
+        await init_vector_index()
+    else:
+        logger.info("Database DDL initialization is disabled for this deployment")
     # Create uploads dir for S3 mock
     os.makedirs(settings.local_upload_dir, exist_ok=True)
     logger.info("✅ ResQNet ready")

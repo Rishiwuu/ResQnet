@@ -84,6 +84,10 @@ async def dashboard_summary(session: AsyncSession = Depends(get_session)):
                 "description": i.description,
                 "severity": i.severity.value if hasattr(i.severity, "value") else str(i.severity),
                 "status": i.status.value if hasattr(i.status, "value") else str(i.status),
+                "verification_status": i.verification_status.value if hasattr(i.verification_status, "value") else str(i.verification_status),
+                "verification_confidence": i.verification_confidence,
+                "source_type": i.source_type,
+                "reporter_reference": i.reporter_reference,
                 "location_id": str(i.location_id) if i.location_id else None,
                 "created_at": i.created_at.isoformat(),
                 "updated_at": i.updated_at.isoformat(),
@@ -94,6 +98,7 @@ async def dashboard_summary(session: AsyncSession = Depends(get_session)):
             "incidents": [
                 {
                     "id": str(i.id), "type": i.type, "severity": i.severity,
+                    "verification_status": i.verification_status.value if hasattr(i.verification_status, "value") else str(i.verification_status),
                     "description": i.description[:80],
                     "lat": loc_map[str(i.location_id)].lat if i.location_id and str(i.location_id) in loc_map else None,
                     "lng": loc_map[str(i.location_id)].lng if i.location_id and str(i.location_id) in loc_map else None,

@@ -5,7 +5,16 @@ All settings are read from environment variables (see .env.example).
 from __future__ import annotations
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field
+from pydantic import Field, field_validator
+
+
+def normalize_async_database_url(value: str) -> str:
+    """Use SQLAlchemy's asyncpg dialect for standard Cockroach/Postgres URLs."""
+    url = str(value)
+    for prefix in ("postgresql://", "postgres://", "cockroachdb://", "cockroachdb+asyncpg://"):
+        if url.startswith(prefix):
+            return "postgresql+asyncpg://" + url[len(prefix):]
+    return url
 
 
 class Settings(BaseSettings):
@@ -29,6 +38,17 @@ class Settings(BaseSettings):
 
     # ── Database ─────────────────────────────────────────────────────────
     database_url: str = "cockroachdb+asyncpg://root@localhost:26257/resqnet"
+    # The Cloud Compose override mounts this non-secret CA certificate path.
+    # It is only used when DATABASE_URL requests sslmode=verify-full.
+    cockroach_cloud_ca_cert_path: str = "/run/secrets/cockroach-cloud-ca.crt"
+    # Local development keeps schema initialization enabled. Cloud deployments
+    # explicitly disable it after the reviewed migration has completed.
+    database_initialize_on_startup: bool = True
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def use_asyncpg_database_dialect(cls, value: str) -> str:
+        return normalize_async_database_url(value)
 
     # ── AI Provider ──────────────────────────────────────────────────────
     ai_provider: str = "gemini"          # "bedrock" | "gemini"

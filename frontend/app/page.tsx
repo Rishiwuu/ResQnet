@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Map } from "@/components/Map";
+import { IncidentVerificationDrawer } from "@/components/IncidentVerificationDrawer";
 import { api } from "@/lib/axios";
-import { DashboardSummary } from "@/lib/types";
+import { DashboardSummary, Incident } from "@/lib/types";
 import {
   AlertOctagon,
   PlusCircle,
@@ -28,6 +29,7 @@ export default function DashboardPage() {
   const [data, setData] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedFeedFilter, setSelectedFeedFilter] = useState<string>("all");
+  const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
 
   const fetchDashboard = async () => {
     try {
@@ -206,9 +208,11 @@ export default function DashboardPage() {
               <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
                 {data?.recent_incidents && data.recent_incidents.length > 0 ? (
                   data.recent_incidents.slice(0, 6).map((inc) => (
-                    <div
+                    <button
                       key={inc.id}
-                      className="bg-[#111722] border border-[#1E293B] p-2.5 rounded text-xs space-y-1 hover:border-slate-600 transition-colors"
+                      type="button"
+                      onClick={() => setSelectedIncident(inc)}
+                      className="w-full text-left bg-[#111722] border border-[#1E293B] p-2.5 rounded text-xs space-y-1 hover:border-slate-600 transition-colors"
                     >
                       <div className="flex items-center justify-between font-mono text-[10px]">
                         <span
@@ -232,7 +236,12 @@ export default function DashboardPage() {
                       <p className="text-slate-200 text-xs line-clamp-2 leading-relaxed">
                         {inc.description}
                       </p>
-                    </div>
+                      <div className="flex items-center justify-between text-[10px] font-mono">
+                        <span className={`uppercase ${inc.verification_status === "verified" ? "text-red-400" : inc.verification_status === "corroborated" ? "text-orange-400" : inc.verification_status === "rejected" ? "text-slate-500" : "text-yellow-400"}`}>{inc.verification_status || "unverified"}</span>
+                        <span className="text-slate-500">{Math.round((inc.verification_confidence || 0) * 100)}% confidence</span>
+                      </div>
+                      <div className="text-[10px] font-mono text-slate-500">Source: {inc.source_type || "citizen"} · View verification</div>
+                    </button>
                   ))
                 ) : (
                   <div className="text-center py-6 text-xs text-slate-500 font-mono">
@@ -293,6 +302,7 @@ export default function DashboardPage() {
           </Link>
         </div>
       </main>
+      {selectedIncident && <IncidentVerificationDrawer incident={selectedIncident} onClose={() => setSelectedIncident(null)} />}
     </div>
   );
 }

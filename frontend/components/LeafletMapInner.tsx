@@ -35,9 +35,10 @@ const createCustomIcon = (color: string, label: string) => {
 };
 
 const icons = {
-  critical: createCustomIcon("#ef4444", "!"),
-  high: createCustomIcon("#f97316", "H"),
-  medium: createCustomIcon("#eab308", "M"),
+  verified: createCustomIcon("#ef4444", "!"),
+  corroborated: createCustomIcon("#f97316", "C"),
+  unverified: createCustomIcon("#eab308", "?"),
+  rejected: createCustomIcon("#64748b", "×"),
   shelter: createCustomIcon("#3b82f6", "S"),
   hospital: createCustomIcon("#10b981", "H"),
   team: createCustomIcon("#8b5cf6", "T"),
@@ -46,7 +47,7 @@ const icons = {
 
 interface MapProps {
   data?: {
-    incidents: Array<{ id: string; type: string; severity: string; description: string; lat: number | null; lng: number | null }>;
+    incidents: Array<{ id: string; type: string; severity: string; verification_status?: string; description: string; lat: number | null; lng: number | null }>;
     shelters: Array<{ id: string; name: string; capacity: number; occupancy: number; water_units: number; lat: number | null; lng: number | null }>;
     hospitals: Array<{ id: string; name: string; bed_available: number; bed_total: number; lat: number | null; lng: number | null }>;
     relief_teams: Array<{ id: string; name: string; status: string; lat: number | null; lng: number | null }>;
@@ -167,7 +168,7 @@ export default function LeafletMapInner({ data }: MapProps) {
         {/* Incidents Markers */}
         {data?.incidents.map((inc) => {
           if (!inc.lat || !inc.lng) return null;
-          const icon = inc.severity === "critical" ? icons.critical : inc.severity === "high" ? icons.high : icons.medium;
+          const icon = inc.verification_status === "verified" ? icons.verified : inc.verification_status === "corroborated" ? icons.corroborated : inc.verification_status === "rejected" ? icons.rejected : icons.unverified;
           return (
             <Marker key={`inc-${inc.id}`} position={[inc.lat, inc.lng]} icon={icon}>
               <Popup>
@@ -175,6 +176,7 @@ export default function LeafletMapInner({ data }: MapProps) {
                   <div className="font-bold uppercase text-red-400 mb-1">Incident: {inc.type}</div>
                   <div className="text-slate-300 mb-1">{inc.description}</div>
                   <div className="font-mono text-[10px] text-slate-400">Severity: {inc.severity}</div>
+                  <div className="font-mono text-[10px] text-slate-400">Verification: {inc.verification_status || "unverified"}</div>
                 </div>
               </Popup>
             </Marker>
@@ -230,8 +232,9 @@ export default function LeafletMapInner({ data }: MapProps) {
 
       {/* Legend Overlay */}
       <div className="absolute bottom-3 left-3 z-[1000] bg-slate-900/90 backdrop-blur-md p-2.5 rounded-lg border border-slate-800 text-[11px] text-slate-300 flex flex-wrap gap-3 shadow-xl">
-        <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-red-500 inline-block"></span><span>Critical</span></div>
-        <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-orange-500 inline-block"></span><span>High</span></div>
+        <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-red-500 inline-block"></span><span>Verified</span></div>
+        <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-orange-500 inline-block"></span><span>Corroborated</span></div>
+        <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span><span>Unverified</span></div>
         <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-blue-500 inline-block"></span><span>Shelter</span></div>
         <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span><span>Hospital</span></div>
         <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-purple-500 inline-block"></span><span>Relief Team</span></div>
