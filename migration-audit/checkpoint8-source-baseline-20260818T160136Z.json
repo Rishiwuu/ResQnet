@@ -1,0 +1,5429 @@
+{
+  "generated_at_utc": "2026-08-18T16:01:39.395659+00:00",
+  "database": "resqnet",
+  "version": "CockroachDB CCL v26.2.5 (x86_64-pc-linux-gnu, built 2026/07/28 18:56:00, go1.25.5)",
+  "stable_counts": true,
+  "baseline": {
+    "tables": [
+      "alerts",
+      "audit_logs",
+      "decisions",
+      "evidence",
+      "hospitals",
+      "incidents",
+      "locations",
+      "memories",
+      "organizations",
+      "relief_teams",
+      "reports",
+      "requests",
+      "resource_transactions",
+      "resources",
+      "shelters",
+      "sync_operations",
+      "users"
+    ],
+    "counts": {
+      "alerts": 9,
+      "audit_logs": 0,
+      "decisions": 10,
+      "evidence": 0,
+      "hospitals": 6,
+      "incidents": 87,
+      "locations": 48,
+      "memories": 102,
+      "organizations": 12,
+      "relief_teams": 15,
+      "reports": 100,
+      "requests": 24,
+      "resource_transactions": 0,
+      "resources": 30,
+      "shelters": 9,
+      "sync_operations": 0,
+      "users": 4
+    },
+    "columns": {
+      "alerts": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "source",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "severity",
+          "data_type": "USER-DEFINED",
+          "udt_name": "alertseverity",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "region",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "message",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "issued_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "expires_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "is_active",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "audit_logs": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "entity_type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "entity_id",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "action",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "user_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "before",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "after",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "decisions": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "agent_request_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "user_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "user_query",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "recommendation",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "reasoning",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "confidence",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "tools_used",
+          "data_type": "ARRAY",
+          "udt_name": "_varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "memory_ids_used",
+          "data_type": "ARRAY",
+          "udt_name": "_varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "evidence": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "incident_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "s3_key",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "file_type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "original_filename",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "uploaded_by",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "hospitals": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "bed_total",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "bed_available",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "icu_total",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "icu_available",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "status",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "incidents": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "type",
+          "data_type": "USER-DEFINED",
+          "udt_name": "incidenttype",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "description",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "severity",
+          "data_type": "USER-DEFINED",
+          "udt_name": "incidentseverity",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "status",
+          "data_type": "USER-DEFINED",
+          "udt_name": "incidentstatus",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "reporter_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "verification_status",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": "'unverified'"
+        },
+        {
+          "column_name": "verification_confidence",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": "0.0"
+        },
+        {
+          "column_name": "verified_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "verified_by",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "verification_reason",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "source_type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": "'citizen'"
+        },
+        {
+          "column_name": "source_url",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "reporter_reference",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        }
+      ],
+      "locations": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "lat",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "lng",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "region",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "type",
+          "data_type": "USER-DEFINED",
+          "udt_name": "locationtype",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "description",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "memories": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "memory_type",
+          "data_type": "USER-DEFINED",
+          "udt_name": "memorytype",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "content",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "source_type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "source_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "org_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "confidence",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "metadata",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "embedding",
+          "data_type": "vector",
+          "udt_name": "vector",
+          "is_nullable": "YES",
+          "column_default": null
+        }
+      ],
+      "organizations": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "type",
+          "data_type": "USER-DEFINED",
+          "udt_name": "orgtype",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "contact_email",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "contact_phone",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "relief_teams": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "org_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "status",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "member_count",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "vehicle_count",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "specialization",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "reports": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "operation_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "incident_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "content",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "reporter_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "severity",
+          "data_type": "USER-DEFINED",
+          "udt_name": "incidentseverity",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "ai_analyzed",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "verification_status",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": "'unverified'"
+        },
+        {
+          "column_name": "verification_confidence",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": "0.0"
+        },
+        {
+          "column_name": "verified_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "verified_by",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "verification_reason",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "source_type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": "'citizen'"
+        },
+        {
+          "column_name": "source_url",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "reporter_reference",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        }
+      ],
+      "requests": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "description",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "requester_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "status",
+          "data_type": "USER-DEFINED",
+          "udt_name": "requeststatus",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "priority",
+          "data_type": "USER-DEFINED",
+          "udt_name": "requestpriority",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "quantity_needed",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "unit",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "resource_transactions": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "resource_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "operation",
+          "data_type": "USER-DEFINED",
+          "udt_name": "resourceoperation",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "quantity",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "from_location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "to_location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "user_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "notes",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "resources": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "type",
+          "data_type": "USER-DEFINED",
+          "udt_name": "resourcetype",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "quantity",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "unit",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "org_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "status",
+          "data_type": "USER-DEFINED",
+          "udt_name": "resourcestatus",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "notes",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "shelters": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "location_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "capacity",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "current_occupancy",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "status",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "water_units",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "food_units",
+          "data_type": "double precision",
+          "udt_name": "float8",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "updated_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "sync_operations": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "operation_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "user_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "operation_type",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "payload",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "result",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "sync_status",
+          "data_type": "USER-DEFINED",
+          "udt_name": "syncstatus",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "error_message",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "client_created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "server_created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ],
+      "users": [
+        {
+          "column_name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "email",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "name",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "hashed_password",
+          "data_type": "character varying",
+          "udt_name": "varchar",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "role",
+          "data_type": "USER-DEFINED",
+          "udt_name": "userrole",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "org_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "is_nullable": "YES",
+          "column_default": null
+        },
+        {
+          "column_name": "is_active",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "is_nullable": "NO",
+          "column_default": null
+        },
+        {
+          "column_name": "created_at",
+          "data_type": "timestamp without time zone",
+          "udt_name": "timestamp",
+          "is_nullable": "NO",
+          "column_default": null
+        }
+      ]
+    },
+    "ddl": {
+      "alerts": "CREATE TABLE public.alerts (\n\tid UUID NOT NULL,\n\tsource VARCHAR NOT NULL,\n\ttype VARCHAR NOT NULL,\n\tseverity public.alertseverity NOT NULL,\n\tregion VARCHAR NOT NULL,\n\tmessage VARCHAR NOT NULL,\n\tissued_at TIMESTAMP NOT NULL,\n\texpires_at TIMESTAMP NULL,\n\tis_active BOOL NOT NULL,\n\tCONSTRAINT alerts_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_alerts_type (type ASC),\n\tINDEX ix_alerts_issued_at (issued_at ASC),\n\tINDEX ix_alerts_severity (severity ASC),\n\tINDEX ix_alerts_region (region ASC),\n\tINDEX idx_alerts_severity_issued (severity ASC, issued_at ASC),\n\tINDEX ix_alerts_source (source ASC)\n) WITH (schema_locked = true);",
+      "audit_logs": "CREATE TABLE public.audit_logs (\n\tid UUID NOT NULL,\n\tentity_type VARCHAR NOT NULL,\n\tentity_id VARCHAR NULL,\n\taction VARCHAR NOT NULL,\n\tuser_id UUID NULL,\n\tbefore JSONB NULL,\n\tafter JSONB NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT audit_logs_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_audit_logs_entity_id (entity_id ASC),\n\tINDEX ix_audit_logs_action (action ASC),\n\tINDEX ix_audit_logs_entity_type (entity_type ASC),\n\tINDEX ix_audit_logs_created_at (created_at ASC)\n) WITH (schema_locked = true);",
+      "decisions": "CREATE TABLE public.decisions (\n\tid UUID NOT NULL,\n\tagent_request_id UUID NOT NULL,\n\tuser_id UUID NULL,\n\tuser_query VARCHAR NOT NULL,\n\trecommendation VARCHAR NOT NULL,\n\treasoning VARCHAR NOT NULL,\n\tconfidence FLOAT8 NOT NULL,\n\ttools_used VARCHAR[] NULL,\n\tmemory_ids_used VARCHAR[] NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT decisions_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_decisions_created_at (created_at ASC)\n) WITH (schema_locked = true);",
+      "evidence": "CREATE TABLE public.evidence (\n\tid UUID NOT NULL,\n\tincident_id UUID NOT NULL,\n\ts3_key VARCHAR NOT NULL,\n\tfile_type VARCHAR NOT NULL,\n\toriginal_filename VARCHAR NOT NULL,\n\tuploaded_by UUID NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT evidence_pkey PRIMARY KEY (id ASC)\n) WITH (schema_locked = true);",
+      "hospitals": "CREATE TABLE public.hospitals (\n\tid UUID NOT NULL,\n\tname VARCHAR NOT NULL,\n\tlocation_id UUID NOT NULL,\n\tbed_total INT8 NOT NULL,\n\tbed_available INT8 NOT NULL,\n\ticu_total INT8 NOT NULL,\n\ticu_available INT8 NOT NULL,\n\tstatus VARCHAR NOT NULL,\n\tupdated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT hospitals_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_hospitals_name (name ASC)\n) WITH (schema_locked = true);",
+      "incidents": "CREATE TABLE public.incidents (\n\tid UUID NOT NULL,\n\ttype public.incidenttype NOT NULL,\n\tdescription VARCHAR NOT NULL,\n\tseverity public.incidentseverity NOT NULL,\n\tstatus public.incidentstatus NOT NULL,\n\tlocation_id UUID NULL,\n\treporter_id UUID NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tupdated_at TIMESTAMP NOT NULL,\n\tverification_status VARCHAR NULL DEFAULT 'unverified':::STRING,\n\tverification_confidence FLOAT8 NOT NULL DEFAULT 0.0:::FLOAT8,\n\tverified_at TIMESTAMPTZ NULL,\n\tverified_by VARCHAR NULL,\n\tverification_reason VARCHAR NULL,\n\tsource_type VARCHAR NOT NULL DEFAULT 'citizen':::STRING,\n\tsource_url VARCHAR NULL,\n\treporter_reference VARCHAR NULL,\n\tCONSTRAINT incidents_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_incidents_severity (severity ASC),\n\tINDEX idx_incidents_location_created (location_id ASC, created_at ASC),\n\tINDEX ix_incidents_status (status ASC),\n\tINDEX ix_incidents_type (type ASC),\n\tINDEX ix_incidents_created_at (created_at ASC),\n\tINDEX idx_incidents_severity_status (severity ASC, status ASC),\n\tINDEX idx_incidents_verification_status (verification_status ASC)\n) WITH (schema_locked = true);",
+      "locations": "CREATE TABLE public.locations (\n\tid UUID NOT NULL,\n\tname VARCHAR NOT NULL,\n\tlat FLOAT8 NOT NULL,\n\tlng FLOAT8 NOT NULL,\n\tregion VARCHAR NOT NULL,\n\ttype public.locationtype NOT NULL,\n\tdescription VARCHAR NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT locations_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_locations_type (type ASC),\n\tINDEX ix_locations_region (region ASC),\n\tINDEX ix_locations_name (name ASC)\n) WITH (schema_locked = true);",
+      "memories": "CREATE TABLE public.memories (\n\tid UUID NOT NULL,\n\tmemory_type public.memorytype NOT NULL,\n\tcontent VARCHAR NOT NULL,\n\tsource_type VARCHAR NULL,\n\tsource_id UUID NULL,\n\tlocation_id UUID NULL,\n\torg_id UUID NULL,\n\tconfidence FLOAT8 NOT NULL,\n\tmetadata JSONB NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tembedding VECTOR(768) NULL,\n\tCONSTRAINT memories_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_memories_memory_type (memory_type ASC),\n\tINDEX ix_memories_source_type (source_type ASC),\n\tINDEX idx_memories_source (source_type ASC, source_id ASC),\n\tINDEX ix_memories_created_at (created_at ASC),\n\tINDEX idx_memories_type_created (memory_type ASC, created_at ASC),\n\tINDEX idx_memories_location (location_id ASC),\n\tVECTOR INDEX idx_memories_embedding (embedding vector_l2_ops)\n) WITH (schema_locked = true);",
+      "organizations": "CREATE TABLE public.organizations (\n\tid UUID NOT NULL,\n\tname VARCHAR NOT NULL,\n\ttype public.orgtype NOT NULL,\n\tcontact_email VARCHAR NULL,\n\tcontact_phone VARCHAR NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT organizations_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_organizations_name (name ASC),\n\tINDEX ix_organizations_created_at (created_at ASC),\n\tINDEX ix_organizations_type (type ASC)\n) WITH (schema_locked = true);",
+      "relief_teams": "CREATE TABLE public.relief_teams (\n\tid UUID NOT NULL,\n\tname VARCHAR NOT NULL,\n\torg_id UUID NULL,\n\tlocation_id UUID NULL,\n\tstatus VARCHAR NOT NULL,\n\tmember_count INT8 NOT NULL,\n\tvehicle_count INT8 NOT NULL,\n\tspecialization VARCHAR NULL,\n\tupdated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT relief_teams_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_relief_teams_name (name ASC)\n) WITH (schema_locked = true);",
+      "reports": "CREATE TABLE public.reports (\n\tid UUID NOT NULL,\n\toperation_id UUID NOT NULL,\n\tincident_id UUID NULL,\n\tcontent VARCHAR NOT NULL,\n\treporter_id UUID NULL,\n\tlocation_id UUID NULL,\n\tseverity public.incidentseverity NOT NULL,\n\tai_analyzed BOOL NOT NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tverification_status VARCHAR NULL DEFAULT 'unverified':::STRING,\n\tverification_confidence FLOAT8 NOT NULL DEFAULT 0.0:::FLOAT8,\n\tverified_at TIMESTAMPTZ NULL,\n\tverified_by VARCHAR NULL,\n\tverification_reason VARCHAR NULL,\n\tsource_type VARCHAR NOT NULL DEFAULT 'citizen':::STRING,\n\tsource_url VARCHAR NULL,\n\treporter_reference VARCHAR NULL,\n\tCONSTRAINT reports_pkey PRIMARY KEY (id ASC),\n\tUNIQUE INDEX reports_operation_id_key (operation_id ASC),\n\tINDEX ix_reports_created_at (created_at ASC),\n\tINDEX idx_reports_severity (severity ASC),\n\tINDEX idx_reports_incident_created (incident_id ASC, created_at ASC),\n\tINDEX idx_reports_verification_status (verification_status ASC)\n) WITH (schema_locked = true);",
+      "requests": "CREATE TABLE public.requests (\n\tid UUID NOT NULL,\n\ttype VARCHAR NOT NULL,\n\tdescription VARCHAR NOT NULL,\n\trequester_id UUID NULL,\n\tlocation_id UUID NULL,\n\tstatus public.requeststatus NOT NULL,\n\tpriority public.requestpriority NOT NULL,\n\tquantity_needed FLOAT8 NULL,\n\tunit VARCHAR NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tupdated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT requests_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_requests_type (type ASC),\n\tINDEX idx_requests_status_priority (status ASC, priority ASC),\n\tINDEX ix_requests_priority (priority ASC),\n\tINDEX ix_requests_status (status ASC)\n) WITH (schema_locked = true);",
+      "resource_transactions": "CREATE TABLE public.resource_transactions (\n\tid UUID NOT NULL,\n\tresource_id UUID NOT NULL,\n\toperation public.resourceoperation NOT NULL,\n\tquantity FLOAT8 NOT NULL,\n\tfrom_location_id UUID NULL,\n\tto_location_id UUID NULL,\n\tuser_id UUID NULL,\n\tnotes VARCHAR NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT resource_transactions_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_resource_transactions_created_at (created_at ASC)\n) WITH (schema_locked = true);",
+      "resources": "CREATE TABLE public.resources (\n\tid UUID NOT NULL,\n\ttype public.resourcetype NOT NULL,\n\tquantity FLOAT8 NOT NULL,\n\tunit VARCHAR NOT NULL,\n\tlocation_id UUID NULL,\n\torg_id UUID NULL,\n\tstatus public.resourcestatus NOT NULL,\n\tnotes VARCHAR NULL,\n\tupdated_at TIMESTAMP NOT NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT resources_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_resources_status (status ASC),\n\tINDEX idx_resources_location (location_id ASC),\n\tINDEX ix_resources_type (type ASC),\n\tINDEX idx_resources_type_status (type ASC, status ASC)\n) WITH (schema_locked = true);",
+      "shelters": "CREATE TABLE public.shelters (\n\tid UUID NOT NULL,\n\tname VARCHAR NOT NULL,\n\tlocation_id UUID NOT NULL,\n\tcapacity INT8 NOT NULL,\n\tcurrent_occupancy INT8 NOT NULL,\n\tstatus VARCHAR NOT NULL,\n\twater_units FLOAT8 NOT NULL,\n\tfood_units FLOAT8 NOT NULL,\n\tupdated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT shelters_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_shelters_name (name ASC)\n) WITH (schema_locked = true);",
+      "sync_operations": "CREATE TABLE public.sync_operations (\n\tid UUID NOT NULL,\n\toperation_id UUID NOT NULL,\n\tuser_id UUID NULL,\n\toperation_type VARCHAR NOT NULL,\n\tpayload JSONB NULL,\n\tresult JSONB NULL,\n\tsync_status public.syncstatus NOT NULL,\n\terror_message VARCHAR NULL,\n\tclient_created_at TIMESTAMP NULL,\n\tserver_created_at TIMESTAMP NOT NULL,\n\tCONSTRAINT sync_operations_pkey PRIMARY KEY (id ASC),\n\tUNIQUE INDEX sync_operations_operation_id_key (operation_id ASC),\n\tINDEX ix_sync_operations_sync_status (sync_status ASC),\n\tINDEX ix_sync_operations_operation_type (operation_type ASC),\n\tINDEX idx_sync_user_status (user_id ASC, sync_status ASC)\n) WITH (schema_locked = true);",
+      "users": "CREATE TABLE public.users (\n\tid UUID NOT NULL,\n\temail VARCHAR NOT NULL,\n\tname VARCHAR NOT NULL,\n\thashed_password VARCHAR NOT NULL,\n\t\"role\" public.userrole NOT NULL,\n\torg_id UUID NULL,\n\tis_active BOOL NOT NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tCONSTRAINT users_pkey PRIMARY KEY (id ASC),\n\tUNIQUE INDEX ix_users_email (email ASC),\n\tINDEX ix_users_role (\"role\" ASC)\n) WITH (schema_locked = true);"
+    },
+    "constraints": {
+      "alerts": [
+        {
+          "table_name": "alerts",
+          "constraint_name": "alerts_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "audit_logs": [
+        {
+          "table_name": "audit_logs",
+          "constraint_name": "audit_logs_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "decisions": [
+        {
+          "table_name": "decisions",
+          "constraint_name": "decisions_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "evidence": [
+        {
+          "table_name": "evidence",
+          "constraint_name": "evidence_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "hospitals": [
+        {
+          "table_name": "hospitals",
+          "constraint_name": "hospitals_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "incidents": [
+        {
+          "table_name": "incidents",
+          "constraint_name": "incidents_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "locations": [
+        {
+          "table_name": "locations",
+          "constraint_name": "locations_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "memories": [
+        {
+          "table_name": "memories",
+          "constraint_name": "memories_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "organizations": [
+        {
+          "table_name": "organizations",
+          "constraint_name": "organizations_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "relief_teams": [
+        {
+          "table_name": "relief_teams",
+          "constraint_name": "relief_teams_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "reports": [
+        {
+          "table_name": "reports",
+          "constraint_name": "reports_operation_id_key",
+          "constraint_type": "UNIQUE",
+          "details": "UNIQUE (operation_id ASC)",
+          "validated": true
+        },
+        {
+          "table_name": "reports",
+          "constraint_name": "reports_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "requests": [
+        {
+          "table_name": "requests",
+          "constraint_name": "requests_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "resource_transactions": [
+        {
+          "table_name": "resource_transactions",
+          "constraint_name": "resource_transactions_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "resources": [
+        {
+          "table_name": "resources",
+          "constraint_name": "resources_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "shelters": [
+        {
+          "table_name": "shelters",
+          "constraint_name": "shelters_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "sync_operations": [
+        {
+          "table_name": "sync_operations",
+          "constraint_name": "sync_operations_operation_id_key",
+          "constraint_type": "UNIQUE",
+          "details": "UNIQUE (operation_id ASC)",
+          "validated": true
+        },
+        {
+          "table_name": "sync_operations",
+          "constraint_name": "sync_operations_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ],
+      "users": [
+        {
+          "table_name": "users",
+          "constraint_name": "ix_users_email",
+          "constraint_type": "UNIQUE",
+          "details": "UNIQUE (email ASC)",
+          "validated": true
+        },
+        {
+          "table_name": "users",
+          "constraint_name": "users_pkey",
+          "constraint_type": "PRIMARY KEY",
+          "details": "PRIMARY KEY (id ASC)",
+          "validated": true
+        }
+      ]
+    },
+    "indexes": {
+      "alerts": [
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "source",
+          "definition": "source",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "region",
+          "definition": "region",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "message",
+          "definition": "message",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "issued_at",
+          "definition": "issued_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "expires_at",
+          "definition": "expires_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "alerts_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "is_active",
+          "definition": "is_active",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "idx_alerts_severity_issued",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "idx_alerts_severity_issued",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "issued_at",
+          "definition": "issued_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "idx_alerts_severity_issued",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_issued_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "issued_at",
+          "definition": "issued_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_issued_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_region",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "region",
+          "definition": "region",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_region",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_severity",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_severity",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_source",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "source",
+          "definition": "source",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_source",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "alerts",
+          "index_name": "ix_alerts_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "audit_logs": [
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "entity_type",
+          "definition": "entity_type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "entity_id",
+          "definition": "entity_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "action",
+          "definition": "action",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "user_id",
+          "definition": "user_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "before",
+          "definition": "before",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "after",
+          "definition": "after",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "audit_logs_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_action",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "action",
+          "definition": "action",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_action",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_created_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_created_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_entity_id",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "entity_id",
+          "definition": "entity_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_entity_id",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_entity_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "entity_type",
+          "definition": "entity_type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "audit_logs",
+          "index_name": "ix_audit_logs_entity_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "decisions": [
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "agent_request_id",
+          "definition": "agent_request_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "user_id",
+          "definition": "user_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "user_query",
+          "definition": "user_query",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "recommendation",
+          "definition": "recommendation",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "reasoning",
+          "definition": "reasoning",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "confidence",
+          "definition": "confidence",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "tools_used",
+          "definition": "tools_used",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "memory_ids_used",
+          "definition": "memory_ids_used",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "decisions_pkey",
+          "non_unique": false,
+          "seq_in_index": 10,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "ix_decisions_created_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "decisions",
+          "index_name": "ix_decisions_created_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "table_name": "evidence",
+          "index_name": "evidence_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "evidence",
+          "index_name": "evidence_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "incident_id",
+          "definition": "incident_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "evidence",
+          "index_name": "evidence_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "s3_key",
+          "definition": "s3_key",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "evidence",
+          "index_name": "evidence_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "file_type",
+          "definition": "file_type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "evidence",
+          "index_name": "evidence_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "original_filename",
+          "definition": "original_filename",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "evidence",
+          "index_name": "evidence_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "uploaded_by",
+          "definition": "uploaded_by",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "evidence",
+          "index_name": "evidence_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "hospitals": [
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "bed_total",
+          "definition": "bed_total",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "bed_available",
+          "definition": "bed_available",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "icu_total",
+          "definition": "icu_total",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "icu_available",
+          "definition": "icu_available",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "hospitals_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "updated_at",
+          "definition": "updated_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "ix_hospitals_name",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "hospitals",
+          "index_name": "ix_hospitals_name",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "incidents": [
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_location_created",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_location_created",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_location_created",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_severity_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_severity_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_severity_status",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_verification_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "verification_status",
+          "definition": "verification_status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "idx_incidents_verification_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "description",
+          "definition": "description",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "reporter_id",
+          "definition": "reporter_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "updated_at",
+          "definition": "updated_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 10,
+          "column_name": "verification_status",
+          "definition": "verification_status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 11,
+          "column_name": "verification_confidence",
+          "definition": "verification_confidence",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 12,
+          "column_name": "verified_at",
+          "definition": "verified_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 13,
+          "column_name": "verified_by",
+          "definition": "verified_by",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 14,
+          "column_name": "verification_reason",
+          "definition": "verification_reason",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 15,
+          "column_name": "source_type",
+          "definition": "source_type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 16,
+          "column_name": "source_url",
+          "definition": "source_url",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "incidents_pkey",
+          "non_unique": false,
+          "seq_in_index": 17,
+          "column_name": "reporter_reference",
+          "definition": "reporter_reference",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_created_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_created_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_severity",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_severity",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "incidents",
+          "index_name": "ix_incidents_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "locations": [
+        {
+          "table_name": "locations",
+          "index_name": "ix_locations_name",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "ix_locations_name",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "ix_locations_region",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "region",
+          "definition": "region",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "ix_locations_region",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "ix_locations_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "ix_locations_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "lat",
+          "definition": "lat",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "lng",
+          "definition": "lng",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "region",
+          "definition": "region",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "description",
+          "definition": "description",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "locations",
+          "index_name": "locations_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "memories": [
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_embedding",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "embedding",
+          "definition": "embedding",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_embedding",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_location",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_location",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_source",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "source_type",
+          "definition": "source_type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_source",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "source_id",
+          "definition": "source_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_source",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_type_created",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "memory_type",
+          "definition": "memory_type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_type_created",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "idx_memories_type_created",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "ix_memories_created_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "ix_memories_created_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "ix_memories_memory_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "memory_type",
+          "definition": "memory_type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "ix_memories_memory_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "ix_memories_source_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "source_type",
+          "definition": "source_type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "ix_memories_source_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "memory_type",
+          "definition": "memory_type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "content",
+          "definition": "content",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "source_type",
+          "definition": "source_type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "source_id",
+          "definition": "source_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "org_id",
+          "definition": "org_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "confidence",
+          "definition": "confidence",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "metadata",
+          "definition": "metadata",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 10,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "memories",
+          "index_name": "memories_pkey",
+          "non_unique": false,
+          "seq_in_index": 11,
+          "column_name": "embedding",
+          "definition": "embedding",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "organizations": [
+        {
+          "table_name": "organizations",
+          "index_name": "ix_organizations_created_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "ix_organizations_created_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "ix_organizations_name",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "ix_organizations_name",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "ix_organizations_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "ix_organizations_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "organizations_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "organizations_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "organizations_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "organizations_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "contact_email",
+          "definition": "contact_email",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "organizations_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "contact_phone",
+          "definition": "contact_phone",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "organizations",
+          "index_name": "organizations_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "relief_teams": [
+        {
+          "table_name": "relief_teams",
+          "index_name": "ix_relief_teams_name",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "ix_relief_teams_name",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "org_id",
+          "definition": "org_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "member_count",
+          "definition": "member_count",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "vehicle_count",
+          "definition": "vehicle_count",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "specialization",
+          "definition": "specialization",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "relief_teams",
+          "index_name": "relief_teams_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "updated_at",
+          "definition": "updated_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "reports": [
+        {
+          "table_name": "reports",
+          "index_name": "idx_reports_incident_created",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "incident_id",
+          "definition": "incident_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "idx_reports_incident_created",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "idx_reports_incident_created",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "idx_reports_severity",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "idx_reports_severity",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "idx_reports_verification_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "verification_status",
+          "definition": "verification_status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "idx_reports_verification_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "ix_reports_created_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "ix_reports_created_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_operation_id_key",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "operation_id",
+          "definition": "operation_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_operation_id_key",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": true,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "operation_id",
+          "definition": "operation_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "incident_id",
+          "definition": "incident_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "content",
+          "definition": "content",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "reporter_id",
+          "definition": "reporter_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "severity",
+          "definition": "severity",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "ai_analyzed",
+          "definition": "ai_analyzed",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 10,
+          "column_name": "verification_status",
+          "definition": "verification_status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 11,
+          "column_name": "verification_confidence",
+          "definition": "verification_confidence",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 12,
+          "column_name": "verified_at",
+          "definition": "verified_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 13,
+          "column_name": "verified_by",
+          "definition": "verified_by",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 14,
+          "column_name": "verification_reason",
+          "definition": "verification_reason",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 15,
+          "column_name": "source_type",
+          "definition": "source_type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 16,
+          "column_name": "source_url",
+          "definition": "source_url",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "reports",
+          "index_name": "reports_pkey",
+          "non_unique": false,
+          "seq_in_index": 17,
+          "column_name": "reporter_reference",
+          "definition": "reporter_reference",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "requests": [
+        {
+          "table_name": "requests",
+          "index_name": "idx_requests_status_priority",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "idx_requests_status_priority",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "priority",
+          "definition": "priority",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "idx_requests_status_priority",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "ix_requests_priority",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "priority",
+          "definition": "priority",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "ix_requests_priority",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "ix_requests_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "ix_requests_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "ix_requests_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "ix_requests_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "description",
+          "definition": "description",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "requester_id",
+          "definition": "requester_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "priority",
+          "definition": "priority",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "quantity_needed",
+          "definition": "quantity_needed",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "unit",
+          "definition": "unit",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 10,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "requests",
+          "index_name": "requests_pkey",
+          "non_unique": false,
+          "seq_in_index": 11,
+          "column_name": "updated_at",
+          "definition": "updated_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "resource_transactions": [
+        {
+          "table_name": "resource_transactions",
+          "index_name": "ix_resource_transactions_created_at",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "ix_resource_transactions_created_at",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "resource_id",
+          "definition": "resource_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "operation",
+          "definition": "operation",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "quantity",
+          "definition": "quantity",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "from_location_id",
+          "definition": "from_location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "to_location_id",
+          "definition": "to_location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "user_id",
+          "definition": "user_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "notes",
+          "definition": "notes",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resource_transactions",
+          "index_name": "resource_transactions_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "resources": [
+        {
+          "table_name": "resources",
+          "index_name": "idx_resources_location",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "idx_resources_location",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "idx_resources_type_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "idx_resources_type_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "idx_resources_type_status",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "ix_resources_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "ix_resources_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "ix_resources_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "ix_resources_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "type",
+          "definition": "type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "quantity",
+          "definition": "quantity",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "unit",
+          "definition": "unit",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "org_id",
+          "definition": "org_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "notes",
+          "definition": "notes",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "updated_at",
+          "definition": "updated_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "resources",
+          "index_name": "resources_pkey",
+          "non_unique": false,
+          "seq_in_index": 10,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "shelters": [
+        {
+          "table_name": "shelters",
+          "index_name": "ix_shelters_name",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "ix_shelters_name",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "location_id",
+          "definition": "location_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "capacity",
+          "definition": "capacity",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "current_occupancy",
+          "definition": "current_occupancy",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "status",
+          "definition": "status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "water_units",
+          "definition": "water_units",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "food_units",
+          "definition": "food_units",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "shelters",
+          "index_name": "shelters_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "updated_at",
+          "definition": "updated_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "sync_operations": [
+        {
+          "table_name": "sync_operations",
+          "index_name": "idx_sync_user_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "user_id",
+          "definition": "user_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "idx_sync_user_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "sync_status",
+          "definition": "sync_status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "idx_sync_user_status",
+          "non_unique": true,
+          "seq_in_index": 3,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "ix_sync_operations_operation_type",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "operation_type",
+          "definition": "operation_type",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "ix_sync_operations_operation_type",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "ix_sync_operations_sync_status",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "sync_status",
+          "definition": "sync_status",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "ix_sync_operations_sync_status",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_operation_id_key",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "operation_id",
+          "definition": "operation_id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_operation_id_key",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": true,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "operation_id",
+          "definition": "operation_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "user_id",
+          "definition": "user_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "operation_type",
+          "definition": "operation_type",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "payload",
+          "definition": "payload",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "result",
+          "definition": "result",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "sync_status",
+          "definition": "sync_status",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "error_message",
+          "definition": "error_message",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 9,
+          "column_name": "client_created_at",
+          "definition": "client_created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "sync_operations",
+          "index_name": "sync_operations_pkey",
+          "non_unique": false,
+          "seq_in_index": 10,
+          "column_name": "server_created_at",
+          "definition": "server_created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ],
+      "users": [
+        {
+          "table_name": "users",
+          "index_name": "ix_users_email",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "email",
+          "definition": "email",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "ix_users_email",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": true,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "ix_users_role",
+          "non_unique": true,
+          "seq_in_index": 1,
+          "column_name": "role",
+          "definition": "role",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "ix_users_role",
+          "non_unique": true,
+          "seq_in_index": 2,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": true,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 1,
+          "column_name": "id",
+          "definition": "id",
+          "direction": "ASC",
+          "storing": false,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 2,
+          "column_name": "email",
+          "definition": "email",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 3,
+          "column_name": "name",
+          "definition": "name",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 4,
+          "column_name": "hashed_password",
+          "definition": "hashed_password",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 5,
+          "column_name": "role",
+          "definition": "role",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 6,
+          "column_name": "org_id",
+          "definition": "org_id",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 7,
+          "column_name": "is_active",
+          "definition": "is_active",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        },
+        {
+          "table_name": "users",
+          "index_name": "users_pkey",
+          "non_unique": false,
+          "seq_in_index": 8,
+          "column_name": "created_at",
+          "definition": "created_at",
+          "direction": "N/A",
+          "storing": true,
+          "implicit": false,
+          "visible": true,
+          "visibility": 1.0
+        }
+      ]
+    },
+    "enums": [
+      {
+        "schema": "public",
+        "name": "alertseverity",
+        "values": [
+          "extreme",
+          "severe",
+          "moderate",
+          "minor"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "incidentseverity",
+        "values": [
+          "critical",
+          "high",
+          "medium",
+          "low"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "incidentstatus",
+        "values": [
+          "active",
+          "investigating",
+          "resolved",
+          "closed"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "incidenttype",
+        "values": [
+          "flood",
+          "road_blocked",
+          "shelter_needed",
+          "medical",
+          "supply_shortage",
+          "structural_damage",
+          "evacuation",
+          "other"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "locationtype",
+        "values": [
+          "shelter",
+          "hospital",
+          "supply_depot",
+          "village",
+          "relief_team_base",
+          "road",
+          "other"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "memorytype",
+        "values": [
+          "episodic",
+          "semantic",
+          "operational",
+          "decision",
+          "audit"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "orgtype",
+        "values": [
+          "ngo",
+          "government",
+          "hospital",
+          "military",
+          "community"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "requestpriority",
+        "values": [
+          "critical",
+          "high",
+          "medium",
+          "low"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "requeststatus",
+        "values": [
+          "open",
+          "acknowledged",
+          "in_progress",
+          "fulfilled",
+          "cancelled"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "resourceoperation",
+        "values": [
+          "resource_available",
+          "resource_requested",
+          "resource_distributed",
+          "resource_received"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "resourcestatus",
+        "values": [
+          "available",
+          "requested",
+          "in_transit",
+          "distributed",
+          "received",
+          "depleted"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "resourcetype",
+        "values": [
+          "water",
+          "food",
+          "medicine",
+          "blankets",
+          "fuel",
+          "medical_supplies",
+          "vehicles",
+          "shelter_materials",
+          "clothing",
+          "other"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "syncstatus",
+        "values": [
+          "pending",
+          "syncing",
+          "synced",
+          "failed"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "userrole",
+        "values": [
+          "field_worker",
+          "coordinator",
+          "hospital",
+          "admin"
+        ],
+        "owner": "root"
+      },
+      {
+        "schema": "public",
+        "name": "verificationstatus",
+        "values": [
+          "unverified",
+          "corroborated",
+          "verified",
+          "rejected"
+        ],
+        "owner": "root"
+      }
+    ],
+    "verification_distributions": {
+      "incidents": [
+        {
+          "verification_status": "unverified",
+          "count": 87
+        }
+      ],
+      "reports": [
+        {
+          "verification_status": "corroborated",
+          "count": 2
+        },
+        {
+          "verification_status": "rejected",
+          "count": 2
+        },
+        {
+          "verification_status": "unverified",
+          "count": 94
+        },
+        {
+          "verification_status": "verified",
+          "count": 2
+        }
+      ]
+    },
+    "memory": {
+      "total": 102,
+      "non_null_embeddings": 101,
+      "ddl": "CREATE TABLE public.memories (\n\tid UUID NOT NULL,\n\tmemory_type public.memorytype NOT NULL,\n\tcontent VARCHAR NOT NULL,\n\tsource_type VARCHAR NULL,\n\tsource_id UUID NULL,\n\tlocation_id UUID NULL,\n\torg_id UUID NULL,\n\tconfidence FLOAT8 NOT NULL,\n\tmetadata JSONB NULL,\n\tcreated_at TIMESTAMP NOT NULL,\n\tembedding VECTOR(768) NULL,\n\tCONSTRAINT memories_pkey PRIMARY KEY (id ASC),\n\tINDEX ix_memories_memory_type (memory_type ASC),\n\tINDEX ix_memories_source_type (source_type ASC),\n\tINDEX idx_memories_source (source_type ASC, source_id ASC),\n\tINDEX ix_memories_created_at (created_at ASC),\n\tINDEX idx_memories_type_created (memory_type ASC, created_at ASC),\n\tINDEX idx_memories_location (location_id ASC),\n\tVECTOR INDEX idx_memories_embedding (embedding vector_l2_ops)\n) WITH (schema_locked = true);"
+    }
+  },
+  "repeat_counts": {
+    "alerts": 9,
+    "audit_logs": 0,
+    "decisions": 10,
+    "evidence": 0,
+    "hospitals": 6,
+    "incidents": 87,
+    "locations": 48,
+    "memories": 102,
+    "organizations": 12,
+    "relief_teams": 15,
+    "reports": 100,
+    "requests": 24,
+    "resource_transactions": 0,
+    "resources": 30,
+    "shelters": 9,
+    "sync_operations": 0,
+    "users": 4
+  }
+}

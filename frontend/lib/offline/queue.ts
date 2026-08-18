@@ -10,12 +10,13 @@ export async function enqueueOperation(
   operationType: "create_report" | "create_request" | "update_resource",
   payload: any
 ): Promise<OfflineQueueItem> {
+  const operationId = payload.operation_id || crypto.randomUUID();
   const item: OfflineQueueItem = {
-    operation_id: payload.operation_id || crypto.randomUUID(),
+    operation_id: operationId,
     operation_type: operationType,
     payload: {
       ...payload,
-      operation_id: payload.operation_id || crypto.randomUUID(),
+      operation_id: operationId,
     },
     sync_status: "pending",
     client_created_at: new Date().toISOString(),

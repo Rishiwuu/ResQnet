@@ -89,6 +89,28 @@ TOOL_DEFINITIONS = [
         },
     },
     {
+        "name": "get_incident_verification",
+        "description": "Return the current verification state of an incident, including supporting and conflicting evidence.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "incident_id": {"type": "string", "description": "UUID of the incident"},
+            },
+            "required": ["incident_id"],
+        },
+    },
+    {
+        "name": "search_incident_evidence",
+        "description": "List attached evidence for an incident with source and retrieval metadata.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "incident_id": {"type": "string", "description": "UUID of the incident"},
+            },
+            "required": ["incident_id"],
+        },
+    },
+    {
         "name": "search_previous_events",
         "description": "Search historical events of a specific type (reports, distributions, requests) for pattern matching.",
         "input_schema": {
@@ -311,6 +333,43 @@ class AgentTools:
                 for loc in locations
             ],
             "count": len(locations),
+        }
+
+    async def _tool_get_incident_verification(self, incident_id: str) -> dict:
+        from app.verification.service import verify_incident
+
+        result = await verify_incident(incident_id, self.session)
+        return {
+            "status": result["status"],
+            "confidence": result["confidence"],
+            "supporting_sources": result["supporting_sources"],
+            "conflicting_sources": result["conflicting_sources"],
+            "reasoning": result["reasoning"],
+            "evidence_count": result["evidence_count"],
+        }
+
+    async def _tool_search_incident_evidence(self, incident_id: str) -> dict:
+        try:
+            incident_uuid = uuid.UUID(incident_id)
+        except ValueError:
+            return {"error": "Invalid incident_id UUID"}
+
+        result = await self.session.execute(
+            sm_select(Evidence).where(Evidence.incident_id == incident_uuid).order_by(desc(Evidence.created_at))
+        )
+        evidence = result.scalars().all()
+        return {
+            "evidence": [
+                {
+                    "id": str(item.id),
+                    "file_type": item.file_type,
+                    "original_filename": item.original_filename,
+                    "s3_key": item.s3_key,
+                    "created_at": item.created_at.isoformat(),
+                }
+                for item in evidence
+            ],
+            "count": len(evidence),
         }
 
     async def _tool_search_previous_events(

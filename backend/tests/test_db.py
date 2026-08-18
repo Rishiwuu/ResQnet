@@ -37,6 +37,38 @@ async def test_incident_verification_status_values():
 
 
 @pytest.mark.asyncio
+async def test_report_default_verification_status_is_unverified():
+    report = Report(
+        operation_id=uuid.uuid4(),
+        content="Road 17 is blocked by flood water.",
+        severity=IncidentSeverity.high,
+    )
+    assert report.verification_status == VerificationStatus.unverified
+    assert report.verification_confidence == 0.0
+    assert report.source_type == "citizen"
+
+
+@pytest.mark.asyncio
+async def test_incident_verification_transition_metadata():
+    incident = Incident(
+        type="road_blocked",
+        description="Road 17 blocked by debris.",
+        severity=IncidentSeverity.critical,
+    )
+    assert incident.verification_status == VerificationStatus.unverified
+
+    incident.verification_status = VerificationStatus.corroborated
+    incident.verification_confidence = 0.78
+    incident.verification_reason = "Two independent witness reports and one image match."
+    incident.verified_by = "operations-team"
+
+    assert incident.verification_status == VerificationStatus.corroborated
+    assert incident.verification_confidence == 0.78
+    assert "witness" in incident.verification_reason.lower()
+    assert incident.verified_by == "operations-team"
+
+
+@pytest.mark.asyncio
 async def test_memory_model_instantiation():
     mem = Memory(
         memory_type=MemoryType.episodic,

@@ -8,7 +8,7 @@ import { enqueueOperation } from "@/lib/offline/queue";
 import { useOnline } from "@/hooks/useOnline";
 import { api } from "@/lib/axios";
 import { IncidentSeverity } from "@/lib/types";
-import { AlertCircle, CheckCircle2, Send, WifiOff, ShieldAlert, MapPin, ArrowRight } from "lucide-react";
+import { AlertCircle, CheckCircle2, Send, WifiOff, ShieldAlert, MapPin, ArrowRight, FileUp } from "lucide-react";
 
 export default function ReportPage() {
   const router = useRouter();
@@ -20,6 +20,7 @@ export default function ReportPage() {
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [evidenceFile, setEvidenceFile] = useState<File | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,6 +59,7 @@ export default function ReportPage() {
       }
     } else {
       // Online mode: create location in CockroachDB if selected, then create incident
+      let incidentCreated = false;
       try {
         let locationId: string | undefined = undefined;
 
@@ -75,22 +77,33 @@ export default function ReportPage() {
         }
 
         // Post incident linked to CockroachDB location
-        await api.post("/incidents", {
+        const incidentRes = await api.post("/incidents", {
           type: "flood",
           description: content,
           severity,
           location_id: locationId,
         });
+        incidentCreated = true;
+        if (evidenceFile) {
+          const formData = new FormData();
+          formData.append("file", evidenceFile);
+          await api.post(`/evidence/upload?incident_id=${incidentRes.data.id}`, formData);
+        }
 
         setSuccessMsg(`INCIDENT COMMITTED TO COCKROACHDB: Positioned at ${selectedGeo ? selectedGeo.name : "unassigned location"}. Redirecting to Command Center map…`);
         setContent("");
         setSelectedGeo(null);
+        setEvidenceFile(null);
 
         // Auto-redirect to Command Center to view live map & telemetry log
         setTimeout(() => {
           router.push("/");
         }, 1200);
       } catch (err: any) {
+        if (incidentCreated) {
+          setErrorMsg("The incident was created, but its evidence could not be uploaded. Please retry the evidence upload from the incident details.");
+          return;
+        }
         console.warn("Incident creation failed, falling back to report queue:", err);
         const offlinePayload = { operation_id, content, severity, created_at: new Date().toISOString() };
         await enqueueOperation("create_report", offlinePayload);
@@ -218,6 +231,12 @@ export default function ReportPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5"><FileUp className="w-3.5 h-3.5 text-orange-400" /> Evidence (optional)</label>
+            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" disabled={!isOnline} onChange={(event) => { const file = event.target.files?.[0] || null; if (file && file.size > 10 * 1024 * 1024) { setErrorMsg("Evidence files must be 10MB or smaller."); event.target.value = ""; return; } setEvidenceFile(file); }} className="block w-full text-xs font-mono text-slate-400 file:mr-3 file:rounded file:border-0 file:bg-[#111722] file:px-3 file:py-2 file:text-slate-200 hover:file:bg-[#162032] disabled:opacity-50" />
+            <p className="text-[10px] font-mono text-slate-500">JPEG, PNG, WEBP, or PDF; maximum 10MB. Uploads require connectivity and do not establish verification by themselves.</p>
           </div>
 
           {/* Quick Scenario Fillers */}

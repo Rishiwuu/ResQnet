@@ -1,0 +1,5 @@
+# Copy this into ~/.codex/config.toml. This repository template is never loaded.
+# Authenticate through CockroachDB Cloud OAuth and grant READ access only.
+[mcp_servers.resqnet-cockroachdb]
+url = "https://cockroachlabs.cloud/mcp"
+http_headers = { "mcp-cluster-id" = "<cockroachdb-cloud-cluster-id>" }

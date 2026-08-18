@@ -27,8 +27,9 @@ ResQNet solves this with a **unified operational and semantic memory architectur
 ResQNet combines:
 1. **Offline-First PWA:** Local IndexedDB queue (Dexie.js) allows workers to create reports offline.
 2. **Idempotent Synchronization:** Operations auto-sync when online, preventing duplicate reports using client-generated UUID operation IDs.
-3. **Single AI Agent:** Controlled tool interfaces query CockroachDB persistent operational and vector memories before reasoning.
-4. **CockroachDB Unified Memory:** CockroachDB serves as BOTH the authoritative operational database AND the vector store (using native `VECTOR` types and C-SPANN distributed indexing).
+3. **Trust-Aware Verification:** New reports default to `unverified` and only move to `corroborated` or `verified` when evidence or trusted-source conditions justify it.
+4. **Single AI Agent:** Controlled tool interfaces query CockroachDB persistent operational and vector memories before reasoning.
+5. **CockroachDB Unified Memory:** CockroachDB serves as BOTH the authoritative operational database AND the vector store (using native `VECTOR` types and C-SPANN distributed indexing).
 
 ---
 
@@ -92,11 +93,16 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
 
 ## 6. Tech Stack
 
-- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS, `@ducanh2912/next-pwa`, Service Worker, Dexie.js (IndexedDB), Leaflet (CartoDB dark maps), Lucide icons.
+- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS, Service Worker, Dexie.js (IndexedDB), Leaflet, Lucide icons.
 - **Backend:** Python 3.11, FastAPI, SQLModel / SQLAlchemy (Async), Pydantic v2, asyncpg, Uvicorn.
 - **Database:** CockroachDB 24.3 (PostgreSQL-compatible), C-SPANN Distributed Vector Indexing on native `VECTOR(768)` columns.
-- **AI Engine:** Provider abstraction supporting Google **Gemini 3.6 Flash** (chat, `gemini-3.6-flash`) + **Gemini Embedding 001** (768-D embeddings, `gemini-embedding-001`) and Amazon Bedrock (Claude 3 Haiku + Titan Embeddings v2, 1536-D) as alternate provider.
-- **AWS Services:** Amazon S3 (evidence storage — `USE_S3_MOCK=true` by default for local dev), AWS Lambda (async report analysis — `USE_LAMBDA_MOCK=true` by default). Set both to `false` and provide credentials to use real AWS.
+- **AI Engine:** Provider abstraction supporting Google **Gemini 3.6 Flash** and **Gemini Embedding 001** (768-D). Bedrock remains available as alternate provider but is not required for the current flow.
+- **AWS Services:** Amazon S3 for evidence storage; Lambda for asynchronous report analysis. Local development defaults to mock mode unless credentials and real AWS config are enabled.
+
+### Implementation status
+- **REAL:** CockroachDB, native VECTOR(768), FastAPI app, Gemini provider, file uploads, evidence metadata persistence, offline queue, resource/incident APIs.
+- **MOCK / DEMO ONLY:** AWS S3 mock mode, Lambda mock mode, default sample data and demo sectors, UI scenario presets.
+- **OPTIONAL:** Real production AWS credentials, live CockroachDB Managed MCP server connection, live external official-source integrations.
 
 ---
 
@@ -105,9 +111,11 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
 | CockroachDB Feature | How It Is Used in ResQNet |
 |---|---|
 | **1. Distributed Vector Indexing (C-SPANN)** | The `memories` table stores **768-dim** embeddings in a native `VECTOR(768)` column. `CREATE VECTOR INDEX ON memories (embedding)` enables C-SPANN accelerated semantic similarity queries using the `<->` cosine distance operator. |
-| **2. Managed MCP Server** | Configured in Claude Desktop / Cursor IDE. Developers and agents inspect live operational memory, audit logs, and schema definitions safely with read-only controls. |
-| **3. Unified Operational + Vector Store** | Relational incident state and vector embeddings coexist in CockroachDB, eliminating vector sync latency and guaranteeing ACID consistency. |
-| **4. ccloud CLI** | Used for automated cluster provisioning, schema migrations, and real-time database monitoring. |
+| **2. Unified Operational + Vector Store** | Relational incident state and vector embeddings coexist in CockroachDB, eliminating vector sync latency and guaranteeing ACID consistency. |
+| **3. Persistent Memory Retrieval** | The AI searches operational memory, past decisions, and previous incidents against the same CockroachDB instance that stores live incidents and resources. |
+| **4. Managed MCP Server** | A credential-free, single-cluster CockroachDB Cloud Managed MCP template is included for read-only operational investigation. OAuth authentication remains a manual external setup step; no MCP connection is currently bundled into the application runtime. |
+
+See [CockroachDB Managed MCP setup](docs/cockroachdb-managed-mcp.md) for the credential-free, read-only configuration and its operational scope.
 
 ### Why CockroachDB?
 - **PostgreSQL Compatibility:** Uses standard `asyncpg` and SQLAlchemy drivers.
@@ -119,12 +127,33 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
 
 ## 8. AWS Services Used
 
-1. **Amazon S3:** Uploads photos, PDFs, and evidence for disaster reports (`/api/evidence/upload`). Includes `USE_S3_MOCK=true` fallback for zero-cost offline development.
-2. **AWS Lambda:** `resqnet-report-analyzer` function processes incoming reports asynchronously, generating semantic embeddings and storing AI observations.
+1. **Amazon S3:** Uploads photos, PDFs, and evidence for disaster reports (`/api/evidence/upload`). The app stores the S3 key in CockroachDB, returns a time-limited presigned URL when available, and keeps the bucket non-public.
+2. **AWS Lambda:** `resqnet-report-analyzer` is present as a real integration point, but the default project setup keeps Lambda in mock mode to avoid requiring credentials during local development.
+3. **Operational distinction:** Real AWS connectivity is supported when `USE_S3_MOCK=false` and `USE_LAMBDA_MOCK=false` with valid credentials; otherwise local mock mode is used safely.
 
 ---
 
-## 9. Database Schema
+## 9. Verification Model
+
+ResQNet treats every new incident and report as unverified by default. The verification lifecycle is intentionally conservative:
+
+- **`unverified`**: natural citizen report without corroboration.
+- **`corroborated`**: multiple independent pieces of evidence or multiple reports align.
+- **`verified`**: legitimate trusted-source or official verification condition is met.
+- **`rejected`**: evidence contradicts the report or it is determined false.
+
+The system stores:
+- `verification_confidence`
+- `verified_at`
+- `verified_by`
+- `verification_reason`
+- `source_type`
+- `source_url`
+- `reporter_reference`
+
+This prevents AI recommendations from treating a citizen claim as a confirmed fact.
+
+## 10. Database Schema
 
 - `users` (id, email, hashed_password, role, org_id)
 - `organizations` (id, name, type)
@@ -143,7 +172,7 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
 
 ---
 
-## 10. AI Memory Architecture
+## 11. AI Memory Architecture
 
 ResQNet categorizes persistent operational memory into 5 distinct categories:
 - **Episodic Memory:** Past events ("Truck 17 delivered 100 water units to Shelter 4 in 2024").
@@ -154,7 +183,7 @@ ResQNet categorizes persistent operational memory into 5 distinct categories:
 
 ---
 
-## 11. Offline Synchronization Design
+## 12. Offline Synchronization Design
 
 ```
 Client (PWA)                     Server (FastAPI + CockroachDB)
@@ -173,7 +202,7 @@ Client (PWA)                     Server (FastAPI + CockroachDB)
 
 ---
 
-## 12. Local Setup & Quick Start
+## 13. Local Setup & Quick Start
 
 ### Prerequisites
 - Node.js 20+ & npm
@@ -218,7 +247,7 @@ Open browser at `http://localhost:3000`.
 
 ---
 
-## 13. Primary Hackathon Demo Scenario (10-Step Story)
+## 14. Primary Hackathon Demo Scenario (10-Step Story)
 
 1. **Step 1:** Government flood alert published: *"Severe flooding expected in Region Alpha."*
 2. **Step 2:** Field Worker A reports: *"Road 17 is flooded and completely inaccessible."*
@@ -233,6 +262,6 @@ Open browser at `http://localhost:3000`.
 
 ---
 
-## 14. License
+## 15. License
 
 This project is licensed under the [MIT License](LICENSE).

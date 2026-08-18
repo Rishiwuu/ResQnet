@@ -247,6 +247,13 @@ class Incident(SQLModel, table=True):
     verification_status: VerificationStatus = Field(
         default=VerificationStatus.unverified, index=True
     )
+    verification_confidence: float = Field(default=0.0)
+    verified_at: Optional[datetime] = Field(default=None, nullable=True)
+    verified_by: Optional[str] = Field(default=None, nullable=True)
+    verification_reason: Optional[str] = Field(default=None, nullable=True)
+    source_type: str = Field(default="citizen", index=True)
+    source_url: Optional[str] = Field(default=None, nullable=True)
+    reporter_reference: Optional[str] = Field(default=None, nullable=True)
     location_id: Optional[uuid.UUID] = Field(
         default=None,
         sa_column=Column(PG_UUID(as_uuid=True), ForeignKey("locations.id"), nullable=True)
@@ -297,6 +304,13 @@ class Report(SQLModel, table=True):
     verification_status: VerificationStatus = Field(
         default=VerificationStatus.unverified, index=True
     )
+    verification_confidence: float = Field(default=0.0)
+    verified_at: Optional[datetime] = Field(default=None, nullable=True)
+    verified_by: Optional[str] = Field(default=None, nullable=True)
+    verification_reason: Optional[str] = Field(default=None, nullable=True)
+    source_type: str = Field(default="citizen", index=True)
+    source_url: Optional[str] = Field(default=None, nullable=True)
+    reporter_reference: Optional[str] = Field(default=None, nullable=True)
     ai_analyzed: bool = Field(default=False)
     created_at: datetime = Field(default_factory=datetime.utcnow, index=True)
 

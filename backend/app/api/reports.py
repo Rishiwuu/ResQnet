@@ -4,9 +4,10 @@ import uuid
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, BackgroundTasks
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 from sqlmodel import select, desc
 from app.db.engine import get_session
-from app.db.models import Report, Memory, MemoryType
+from app.db.models import Report, Memory, MemoryType, VerificationStatus
 from app.schemas.schemas import ReportCreate, ReportOut
 from app.memory.retrieval import store_memory
 from app.agents.provider import provider
@@ -21,7 +22,12 @@ async def list_reports(
     incident_id: Optional[uuid.UUID] = None,
     session: AsyncSession = Depends(get_session),
 ):
-    stmt = select(Report).order_by(desc(Report.created_at)).limit(limit)
+    stmt = (
+        select(Report)
+        .options(selectinload(Report.location))
+        .order_by(desc(Report.created_at))
+        .limit(limit)
+    )
     if incident_id:
         stmt = stmt.where(Report.incident_id == incident_id)
     result = await session.execute(stmt)
@@ -48,6 +54,11 @@ async def create_report(
         content=body.content,
         location_id=body.location_id,
         severity=body.severity,
+        verification_status=VerificationStatus.unverified,
+        verification_confidence=0.0,
+        source_type="citizen",
+        source_url=body.source_url,
+        reporter_reference=body.reporter_reference,
         created_at=body.created_at or __import__("datetime").datetime.utcnow(),
     )
     session.add(report)

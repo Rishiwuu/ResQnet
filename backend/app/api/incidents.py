@@ -9,10 +9,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 from sqlmodel import select, desc
 from app.db.engine import get_session, AsyncSessionLocal
-from app.db.models import Incident, Memory, MemoryType, Location
+from app.db.models import Incident, Memory, MemoryType, Location, VerificationStatus
 from app.schemas.schemas import IncidentCreate, IncidentOut, IncidentUpdate
 from app.memory.retrieval import store_memory
 from app.agents.provider import provider
+from app.verification.service import verify_incident
 
 logger = logging.getLogger("resqnet.incidents")
 
@@ -66,6 +67,12 @@ async def create_incident(
         description=body.description,
         severity=body.severity,
         location_id=location_id,
+        # Public report submission is an observation, never a verification claim.
+        verification_status=VerificationStatus.unverified,
+        verification_confidence=0.0,
+        source_type="citizen",
+        source_url=body.source_url,
+        reporter_reference=body.reporter_reference,
     )
     session.add(incident)
     await session.flush()
@@ -129,8 +136,21 @@ async def update_incident(
     if not incident:
         raise HTTPException(status_code=404, detail="Incident not found")
     update_data = body.model_dump(exclude_unset=True)
+    # Verification changes must come from the verification workflow, rather than
+    # an arbitrary client PATCH request.
+    for protected_field in {
+        "verification_status", "verification_confidence", "verified_at",
+        "verified_by", "verification_reason", "source_type",
+    }:
+        update_data.pop(protected_field, None)
     for field, value in update_data.items():
         setattr(incident, field, value)
     incident.updated_at = datetime.utcnow()
     session.add(incident)
     return incident
+
+
+@router.get("/{incident_id}/verification")
+async def incident_verification(incident_id: uuid.UUID, session: AsyncSession = Depends(get_session)):
+    result = await verify_incident(str(incident_id), session)
+    return result

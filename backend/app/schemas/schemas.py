@@ -58,6 +58,13 @@ class IncidentCreate(BaseModel):
     location_id: Optional[uuid.UUID] = None
     operation_id: Optional[uuid.UUID] = None
     verification_status: str = "unverified"
+    verification_confidence: float = 0.0
+    verified_at: Optional[datetime] = None
+    verified_by: Optional[str] = None
+    verification_reason: Optional[str] = None
+    source_type: str = "citizen"
+    source_url: Optional[str] = None
+    reporter_reference: Optional[str] = None
 
 class IncidentOut(BaseModel):
     id: uuid.UUID
@@ -66,6 +73,13 @@ class IncidentOut(BaseModel):
     severity: str
     status: str
     verification_status: str = "unverified"
+    verification_confidence: float = 0.0
+    verified_at: Optional[datetime] = None
+    verified_by: Optional[str] = None
+    verification_reason: Optional[str] = None
+    source_type: str = "citizen"
+    source_url: Optional[str] = None
+    reporter_reference: Optional[str] = None
     location_id: Optional[uuid.UUID] = None
     reporter_id: Optional[uuid.UUID] = None
     created_at: datetime
@@ -80,6 +94,13 @@ class IncidentUpdate(BaseModel):
     severity: Optional[str] = None
     description: Optional[str] = None
     verification_status: Optional[str] = None
+    verification_confidence: Optional[float] = None
+    verified_at: Optional[datetime] = None
+    verified_by: Optional[str] = None
+    verification_reason: Optional[str] = None
+    source_type: Optional[str] = None
+    source_url: Optional[str] = None
+    reporter_reference: Optional[str] = None
 
 
 # ── Reports ───────────────────────────────────────────────────────────────────
@@ -92,6 +113,13 @@ class ReportCreate(BaseModel):
     operation_id: uuid.UUID = Field(default_factory=uuid.uuid4)
     created_at: Optional[datetime] = None
     verification_status: str = "unverified"
+    verification_confidence: float = 0.0
+    verified_at: Optional[datetime] = None
+    verified_by: Optional[str] = None
+    verification_reason: Optional[str] = None
+    source_type: str = "citizen"
+    source_url: Optional[str] = None
+    reporter_reference: Optional[str] = None
 
 class ReportOut(BaseModel):
     id: uuid.UUID
@@ -99,6 +127,13 @@ class ReportOut(BaseModel):
     content: str
     severity: str
     verification_status: str = "unverified"
+    verification_confidence: float = 0.0
+    verified_at: Optional[datetime] = None
+    verified_by: Optional[str] = None
+    verification_reason: Optional[str] = None
+    source_type: str = "citizen"
+    source_url: Optional[str] = None
+    reporter_reference: Optional[str] = None
     incident_id: Optional[uuid.UUID] = None
     location_id: Optional[uuid.UUID] = None
     reporter_id: Optional[uuid.UUID] = None

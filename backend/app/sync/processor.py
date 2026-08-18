@@ -14,7 +14,7 @@ from sqlmodel import select
 
 from app.db.models import (
     SyncOperation, SyncStatus, Report, AidRequest,
-    IncidentSeverity, RequestPriority,
+    IncidentSeverity, RequestPriority, Location, VerificationStatus,
 )
 
 logger = logging.getLogger("resqnet.sync")
@@ -91,13 +91,31 @@ async def process_sync_operation(
 
 
 async def _create_report(session: AsyncSession, payload: dict, user_id) -> dict:
+    location_id = uuid.UUID(payload["location_id"]) if payload.get("location_id") else None
+    location_payload = payload.get("location")
+    if location_id is None and isinstance(location_payload, dict):
+        # Preserve the location collected offline instead of silently dropping it.
+        location = Location(
+            name=location_payload.get("name") or "Offline report location",
+            lat=float(location_payload["lat"]),
+            lng=float(location_payload["lng"]),
+            region=location_payload.get("region") or "Unknown",
+            type="other",
+            description=location_payload.get("formatted_address"),
+        )
+        session.add(location)
+        await session.flush()
+        location_id = location.id
     report = Report(
         operation_id=uuid.UUID(payload.get("operation_id", str(uuid.uuid4()))),
         incident_id=uuid.UUID(payload["incident_id"]) if payload.get("incident_id") else None,
         content=payload["content"],
         reporter_id=user_id,
-        location_id=uuid.UUID(payload["location_id"]) if payload.get("location_id") else None,
+        location_id=location_id,
         severity=payload.get("severity", IncidentSeverity.medium),
+        verification_status=VerificationStatus.unverified,
+        verification_confidence=0.0,
+        source_type="citizen",
         created_at=datetime.fromisoformat(payload["created_at"]) if payload.get("created_at") else datetime.utcnow(),
     )
     session.add(report)

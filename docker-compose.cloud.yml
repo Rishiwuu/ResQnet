@@ -1,0 +1,23 @@
+# Cloud deployment override. Keep credentials in the invoking environment or
+# secret manager; never add them to this file.
+services:
+  backend:
+    environment:
+      # Must be a dedicated application-user URL for the resqnet database
+      # with sslmode=verify-full. The CA path is configured separately below.
+      DATABASE_URL: ${RESQNET_CLOUD_APP_DATABASE_URL:?Set RESQNET_CLOUD_APP_DATABASE_URL in the deployment environment}
+      COCKROACH_CLOUD_CA_CERT_PATH: /run/secrets/cockroach-cloud-ca.crt
+      DATABASE_INITIALIZE_ON_STARTUP: "false"
+    volumes:
+      - type: bind
+        source: ./cockroach-cloud-ca.crt
+        target: /run/secrets/cockroach-cloud-ca.crt
+        read_only: true
+    # The migrated Cloud database replaces the local cockroachdb dependency.
+    depends_on: !reset []
+
+  frontend:
+    environment:
+      # Set this to the public HTTPS API URL for a separated Cloud deployment.
+      # The default preserves the existing local Docker-network behavior.
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://backend:8000}

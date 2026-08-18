@@ -80,3 +80,6 @@ infra/aws/report_analyzer/__pycache__/
 # Docker
 # ========================
 .dockerignore
+
+# CockroachDB Cloud CA certificate
+cockroach-cloud-ca.crt

@@ -1,4 +1,4 @@
-"""One-shot migration: add verification_status column to incidents and reports tables."""
+"""Safe one-shot migration for trust-aware incident/report fields."""
 import asyncio
 import sys
 sys.path.insert(0, ".")
@@ -8,21 +8,23 @@ from sqlalchemy import text
 
 async def migrate():
     async with engine.begin() as conn:
-        try:
+        columns = {
+            "verification_status": "VARCHAR NOT NULL DEFAULT 'unverified'",
+            "verification_confidence": "FLOAT8 NOT NULL DEFAULT 0",
+            "verified_at": "TIMESTAMPTZ NULL",
+            "verified_by": "VARCHAR NULL",
+            "verification_reason": "VARCHAR NULL",
+            "source_type": "VARCHAR NOT NULL DEFAULT 'citizen'",
+            "source_url": "VARCHAR NULL",
+            "reporter_reference": "VARCHAR NULL",
+        }
+        for table in ("incidents", "reports"):
+            for name, definition in columns.items():
+                await conn.execute(text(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {name} {definition}"))
             await conn.execute(text(
-                "ALTER TABLE incidents ADD COLUMN IF NOT EXISTS verification_status VARCHAR DEFAULT 'unverified'"
+                f"CREATE INDEX IF NOT EXISTS idx_{table}_verification_status ON {table} (verification_status)"
             ))
-            print("OK: Added verification_status to incidents")
-        except Exception as e:
-            print(f"incidents: {e}")
-
-        try:
-            await conn.execute(text(
-                "ALTER TABLE reports ADD COLUMN IF NOT EXISTS verification_status VARCHAR DEFAULT 'unverified'"
-            ))
-            print("OK: Added verification_status to reports")
-        except Exception as e:
-            print(f"reports: {e}")
+            print(f"OK: verified trust fields on {table}")
 
     print("Migration complete.")
 
