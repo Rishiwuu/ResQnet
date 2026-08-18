@@ -50,7 +50,7 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
                     │   PWA / Mobile Web  │
                     └──────────┬──────────┘
                                │
-                     Online / Offline
+                        Online / Offline
                                │
                     ┌──────────▼──────────┐
                     │  Service Worker     │
@@ -60,7 +60,7 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
                          Sync when online
                                │
                     ┌──────────▼──────────┐
-                    │     FastAPI         │
+                    │      FastAPI        │
                     │      Backend        │
                     └───────┬─────┬───────┘
                             │     │
@@ -73,19 +73,19 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
                 │
                 │ read/write memory
                 ▼
-       ┌────────────────────────────┐
-       │       CockroachDB          │
-       │                            │
-       │ Operational state          │
-       │ Incident reports           │
-       │ Resource inventory          │
-       │ Aid distributions          │
-       │ Locations                   │
-       │ Agent memories              │
-       │ Embeddings                  │
-       │ Sync metadata               │
-       │ Audit history               │
-       └────────────────────────────┘
+       ┌───────────────────────┐
+       │      CockroachDB      │
+       │                       │
+       │ Operational state     │
+       │ Incident reports      │
+       │ Resource inventory    │
+       │ Aid distributions     │
+       │ Locations             │
+       │ Agent memories        │
+       │ Embeddings            |
+       │ Sync metadata         │
+       │ Audit history         │
+       └───────────────────────┘
 ```
 
 ---
@@ -158,16 +158,16 @@ ResQNet categorizes persistent operational memory into 5 distinct categories:
 
 ```
 Client (PWA)                     Server (FastAPI + CockroachDB)
-  │                                           │
+  │                                            │
   ├─ User creates report offline               │
   ├─ Store in IndexedDB (Dexie)                │
   │  { operation_id: UUID, status: "pending" } │
-  │                                           │
-  ├─ Connection Returns ──────────────────────► POST /sync
-  │                                           │  Check operation_id in DB
-  │                                           │  If exists → return cached result
-  │                                           │  If new → process & commit DB
-  │  Update IndexedDB ◄───────────────────────┤
+  │                                            │
+  ├─ Connection Returns ─────────────────────►─┤ POST /sync
+  │                                            │  Check operation_id in DB
+  │                                            │  If exists → return cached result
+  │                                            │  If new → process & commit DB
+  │  Update IndexedDB ◄────────────────────────┤
   │  { status: "synced" }                      │
 ```
 
@@ -182,7 +182,7 @@ Client (PWA)                     Server (FastAPI + CockroachDB)
 
 ### Step 1: Clone Repository
 ```bash
-git clone https://github.com/your-username/resqnet.git
+git clone https://github.com/Rishiwuu/resqnet.git
 cd resqnet
 ```
 
