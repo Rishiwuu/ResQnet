@@ -94,7 +94,7 @@ Without persistent memory, every AI interaction starts from zero. With Cockroach
 ## 6. Tech Stack
 
 - **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS, Service Worker, Dexie.js (IndexedDB), Leaflet, Lucide icons.
-- **Backend:** Python 3.11, FastAPI, SQLModel / SQLAlchemy (Async), Pydantic v2, asyncpg, Uvicorn.
+- **Backend:** Python 3.12, FastAPI, SQLModel / SQLAlchemy (Async), Pydantic v2, asyncpg, Uvicorn.
 - **Database:** CockroachDB 24.3 (PostgreSQL-compatible), C-SPANN Distributed Vector Indexing on native `VECTOR(768)` columns.
 - **AI Engine:** Provider abstraction supporting Google **Gemini 3.6 Flash** and **Gemini Embedding 001** (768-D). Bedrock remains available as alternate provider but is not required for the current flow.
 - **AWS Services:** Amazon S3 for evidence storage; Lambda for asynchronous report analysis. Local development defaults to mock mode unless credentials and real AWS config are enabled.

@@ -32,7 +32,7 @@ ResQNet is an offline-first crisis coordination system designed around a single 
 │                    CockroachDB Cloud                        │
 │  Distributed SQL + Native VECTOR Storage                    │
 │  - Operational Tables (incidents, resources, shelters)      │
-│  - Memories Table with VECTOR(1536) & C-SPANN Index         │
+│  - Memories Table with VECTOR(768) & C-SPANN Index          │
 │  - Idempotency Ledger (sync_operations)                     │
 │  - Managed MCP Server                                       │
 └─────────────────────────────────────────────────────────────┘
